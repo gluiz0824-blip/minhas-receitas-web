@@ -52,3 +52,12 @@ export async function migrarReceitasAntigas() {
   }
   localStorage.removeItem("receitasSalvas"); // Só limpa após todas serem enviadas.
 }
+
+// Etapa 08: permite editar uma receita pelo formulário do React.
+export async function atualizarReceita(id, receita) {
+  return fazerRequisicao("/api/receitas/" + encodeURIComponent(id), {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(receita)
+  });
+}

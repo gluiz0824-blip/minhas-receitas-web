@@ -143,20 +143,35 @@ async function atenderAPI(requisicao, resposta, url) {
 const servidor = http.createServer(async (requisicao, resposta) => {
   try {
     const url = new URL(requisicao.url, "http://localhost:" + PORTA);
-    const endereco = url.pathname === "/" ? "/index.html" : url.pathname;
+    let endereco = url.pathname === "/" ? "/index.html" : url.pathname;
+
+    // Etapa 08: entrega a interface React compilada pelo Vite.
+    // Sem a compilação, as páginas antigas continuam disponíveis.
+    if (fs.existsSync(path.join(PASTA_PROJETO, "dist", "index.html"))) {
+      if (endereco === "/index.html") endereco = "/dist/index.html";
+      else if (/^\/assets\/[\w.-]+\.(js|css)$/.test(endereco)) endereco = "/dist" + endereco;
+    }
+    const arquivoReact = endereco === "/dist/index.html" ||
+      /^\/dist\/assets\/[\w.-]+\.(js|css)$/.test(endereco);
 
     if (endereco.startsWith("/api/")) {
       await atenderAPI(requisicao, resposta, url);
       return;
     }
 
-    if (requisicao.method !== "GET" || !arquivosPublicos.includes(endereco)) {
+    if (requisicao.method !== "GET" || (!arquivosPublicos.includes(endereco) && !arquivoReact)) {
       resposta.writeHead(404);
       resposta.end("Página não encontrada.");
       return;
     }
 
-    const conteudo = fs.readFileSync(path.join(PASTA_PROJETO, endereco));
+    const arquivo = path.join(PASTA_PROJETO, endereco);
+    if (!fs.existsSync(arquivo)) {
+      resposta.writeHead(404);
+      resposta.end("Arquivo não encontrado.");
+      return;
+    }
+    const conteudo = fs.readFileSync(arquivo);
     const tipo = endereco.endsWith(".js") ? "text/javascript" :
       endereco.endsWith(".css") ? "text/css" : "text/html";
     resposta.writeHead(200, { "Content-Type": tipo + "; charset=utf-8" });

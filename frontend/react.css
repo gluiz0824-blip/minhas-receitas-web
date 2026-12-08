@@ -1,0 +1,9 @@
+/* Pequenos ajustes para reutilizar o CSS anterior no React. */
+#root { min-height: 100vh; display: flex; flex-direction: column; }
+.topo-react { background: white; border-bottom: 1px solid #ddd; }
+.rodape-react { padding: 22px 0; background: white; border-top: 1px solid #ddd; text-align: center; }
+.botao-secundario:hover { background: #eee; }
+.acoes-receita .botao-excluir { margin-top: 0; }
+@media (max-width: 600px) {
+  .acoes-receita button { width: 100%; }
+}

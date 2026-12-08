@@ -1,0 +1,17 @@
+{
+  "name": "minhas-receitas-web",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "vite build",
+    "start": "npm run build && node servidor.js",
+    "test": "node --test testes/etapa-07.test.js"
+  },
+  "dependencies": {
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "vite": "^7.0.0"
+  }
+}

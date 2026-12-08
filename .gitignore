@@ -1,2 +1,5 @@
 dados/*.db
 dados/*.db-*
+
+node_modules/
+dist/
