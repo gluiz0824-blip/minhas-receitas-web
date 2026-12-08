@@ -24,6 +24,12 @@ O App é o componente principal. Ele passa os dados para os componentes filhos p
 
 O useEffect carrega as receitas quando o aplicativo abre. O useState armazena os dados que podem mudar. O formulário tem um estado próprio para os campos digitados.
 
+## Cadastro de ingredientes
+
+Digite um ingrediente (por exemplo, 2 ovos) e clique em Adicionar ou pressione Enter. Repita para os demais ingredientes. Cada item aparece na lista e pode ser removido. O formulário exige pelo menos dois ingredientes e avisa se houver texto ainda não adicionado.
+
+O React guarda a lista em um array usando useState. A função adicionarIngrediente inclui um item, e removerIngrediente usa filter para retirar o item escolhido. Na edição, split separa os ingredientes existentes. Ao salvar, join("\n") reúne os itens em um texto com uma linha por ingrediente, mantendo a API e o banco SQLite sem alterações.
+
 A arquitetura continua simples:
 
 ```text
@@ -44,9 +50,9 @@ Com Node.js 22.13 ou superior, rode npm install uma vez e npm start sempre que q
 
 1. Abra a página inicial e veja as receitas carregadas pelo GET.
 2. Clique em Ver receita para fazer o GET de um único cadastro.
-3. Volte à lista e clique em Nova receita. Cadastre Omelete de teste, categoria Lanches, tempo 15, ingredientes em duas linhas (2 ovos e Sal), e modo de preparo: Misture e prepare na frigideira.
+3. Volte à lista e clique em Nova receita. Cadastre Omelete de teste, categoria Lanches, tempo 15, adicione os ingredientes 2 ovos e Sal individualmente, clicando em Adicionar após digitar cada um, e modo de preparo: Misture e prepare na frigideira.
 4. Veja a nova receita na lista, sem atualizar o navegador.
-5. Abra a receita, clique em Editar receita, altere o nome para Omelete de queijo e salve. Observe o nome atualizado.
+5. Abra a receita, clique em Editar receita, altere o nome para Omelete de queijo, adicione Queijo, remova um ingrediente se desejar (mantenha pelo menos dois) e salve. Observe o nome atualizado.
 6. Abra a receita novamente, clique em Excluir receita e confirme. Ela deve sair da lista.
 7. Clique em Simular erro na consulta para demonstrar o tratamento do HTTP 503. Clique em Atualizar lista / tentar novamente para recuperar a consulta.
 8. Para verificar a persistência, cadastre outra receita, reinicie o servidor e veja se ela continua na lista.

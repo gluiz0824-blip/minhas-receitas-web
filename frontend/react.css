@@ -7,3 +7,14 @@
 @media (max-width: 600px) {
   .acoes-receita button { width: 100%; }
 }
+
+/* Lista de ingredientes no formulário de cadastro e edição. */
+.linha-ingrediente { display: flex; gap: 8px; }
+.linha-ingrediente input { min-width: 0; flex: 1; }
+.ingredientes-adicionados { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.ingredientes-adicionados li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 12px; border: 1px solid #ddd; border-radius: 6px; }
+.ingredientes-adicionados span { overflow-wrap: anywhere; min-width: 0; }
+.ingredientes-adicionados .botao-excluir { margin: 0; padding: 5px 10px; font-size: 14px; flex-shrink: 0; }
+@media (max-width: 600px) {
+  .linha-ingrediente { flex-direction: column; }
+}

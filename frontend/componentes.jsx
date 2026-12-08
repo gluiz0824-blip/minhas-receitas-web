@@ -18,8 +18,28 @@ export function CardReceita({ receita, onVisualizar, bloqueado }) {
 export function FormularioReceita({ receita, onSalvar, onCancelar, bloqueado }) {
   const [dados, setDados] = useState(receita ? {
     nome: receita.nome, categoria: receita.categoria, tempo: receita.tempo,
-    ingredientes: receita.ingredientes, preparo: receita.preparo
-  } : { nome: "", categoria: "", tempo: "", ingredientes: "", preparo: "" });
+    preparo: receita.preparo
+  } : { nome: "", categoria: "", tempo: "", preparo: "" });
+
+  // Guarda cada ingrediente como um item da lista.
+  const [ingredientes, setIngredientes] = useState(
+    receita ? receita.ingredientes.split(/\r?\n/).filter(item => item.trim()) : []
+  );
+  const [novoIngrediente, setNovoIngrediente] = useState("");
+  const [erroIngredientes, setErroIngredientes] = useState("");
+
+  function adicionarIngrediente() {
+    const ingrediente = novoIngrediente.trim();
+    if (!ingrediente || bloqueado) return;
+    setIngredientes(lista => [...lista, ingrediente]);
+    setNovoIngrediente("");
+    setErroIngredientes("");
+  }
+
+  function removerIngrediente(indice) {
+    setIngredientes(lista => lista.filter((item, posicao) => posicao !== indice));
+    setErroIngredientes("");
+  }
 
   function alterar(evento) {
     const { name, value } = evento.target;
@@ -28,7 +48,18 @@ export function FormularioReceita({ receita, onSalvar, onCancelar, bloqueado }) 
 
   function enviar(evento) {
     evento.preventDefault();
-    onSalvar({ ...dados, tempo: Number(dados.tempo) });
+    if (bloqueado) return;
+    if (novoIngrediente.trim()) {
+      setErroIngredientes("Clique em Adicionar para incluir o ingrediente digitado antes de salvar.");
+      return;
+    }
+    if (ingredientes.length < 2) {
+      setErroIngredientes("Adicione pelo menos dois ingredientes.");
+      return;
+    }
+
+    // A API continua recebendo os ingredientes como texto, um por linha.
+    onSalvar({ ...dados, tempo: Number(dados.tempo), ingredientes: ingredientes.join("\n") });
   }
 
   return (
@@ -52,9 +83,32 @@ export function FormularioReceita({ receita, onSalvar, onCancelar, bloqueado }) 
             <input id="tempo" name="tempo" type="number" min="0.01" step="any" required value={dados.tempo} onChange={alterar} disabled={bloqueado} />
           </div>
           <div className="campo">
-            <label htmlFor="ingredientes">Ingredientes (um por linha, mínimo de dois)</label>
-            <textarea id="ingredientes" name="ingredientes" rows={7} required value={dados.ingredientes} onChange={alterar} disabled={bloqueado} />
-            <small>{dados.ingredientes.split(/\r?\n/).filter(item => item.trim()).length} ingrediente(s)</small>
+            <label htmlFor="ingredientes">Ingredientes (mínimo de dois)</label>
+            <div className="linha-ingrediente">
+              <input id="ingredientes" type="text" placeholder="Ex.: 2 ovos"
+                value={novoIngrediente} disabled={bloqueado}
+                onChange={evento => { setNovoIngrediente(evento.target.value); setErroIngredientes(""); }}
+                onKeyDown={evento => {
+                  if (evento.key === "Enter") {
+                    evento.preventDefault();
+                    adicionarIngrediente();
+                  }
+                }} />
+              <button type="button" onClick={adicionarIngrediente}
+                disabled={bloqueado || !novoIngrediente.trim()}>Adicionar</button>
+            </div>
+            <ul className="ingredientes-adicionados">
+              {ingredientes.map((item, indice) => (
+                <li key={indice}>
+                  <span>{item}</span>
+                  <button type="button" className="botao-excluir" disabled={bloqueado}
+                    aria-label={"Remover " + item}
+                    onClick={() => removerIngrediente(indice)}>Remover</button>
+                </li>
+              ))}
+            </ul>
+            <small aria-live="polite">{ingredientes.length} ingrediente(s) adicionado(s)</small>
+            {erroIngredientes && <p className="mensagem erro" role="alert">{erroIngredientes}</p>}
           </div>
           <div className="campo">
             <label htmlFor="preparo">Modo de preparo</label>
