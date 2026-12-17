@@ -26,7 +26,7 @@ O useEffect carrega as receitas quando o aplicativo abre. O useState armazena os
 
 ## Cadastro de ingredientes
 
-Digite um ingrediente (por exemplo, 2 ovos) e clique em Adicionar ou pressione Enter. Repita para os demais ingredientes. Cada item aparece na lista e pode ser removido. O formulário exige pelo menos dois ingredientes e avisa se houver texto ainda não adicionado.
+Digite um ingrediente (por exemplo, 2 ovos) e clique no botão + ou pressione Enter. Repita para os demais ingredientes. Cada item aparece na lista, pode ser removido e atualiza o contador de ingredientes. O formulário exige pelo menos dois ingredientes e avisa se houver texto ainda não adicionado.
 
 O React guarda a lista em um array usando useState. A função adicionarIngrediente inclui um item, e removerIngrediente usa filter para retirar o item escolhido. Na edição, split separa os ingredientes existentes. Ao salvar, join("\n") reúne os itens em um texto com uma linha por ingrediente, mantendo a API e o banco SQLite sem alterações.
 

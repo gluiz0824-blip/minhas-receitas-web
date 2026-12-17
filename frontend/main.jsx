@@ -134,10 +134,9 @@ function App() {
                   onChange={evento => setBusca(evento.target.value)} placeholder="Ex.: arroz" />
               </div>
             </div>
-            <div className="acoes-teste">
-              <button className="botao-teste" disabled={carregando} onClick={() => carregar(true)}>Simular erro na consulta</button>
-              <button className="botao-teste" disabled={carregando} onClick={() => carregar()}>Atualizar lista / tentar novamente</button>
-            </div>
+            {erro && <div className="acoes-teste">
+              <button className="botao-teste" disabled={carregando} onClick={() => carregar()}>Tentar novamente</button>
+            </div>}
             <p className="informacao-lista">{encontradas.length} receita(s) encontrada(s)</p>
             {!carregando && !erro && encontradas.length === 0 &&
               <p className="sem-resultados">Nenhuma receita encontrada.</p>}

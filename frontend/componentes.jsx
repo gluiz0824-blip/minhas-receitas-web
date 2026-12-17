@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 
 // O mesmo componente é utilizado para cada receita da lista.
 export function CardReceita({ receita, onVisualizar, bloqueado }) {
@@ -27,6 +27,7 @@ export function FormularioReceita({ receita, onSalvar, onCancelar, bloqueado }) 
   );
   const [novoIngrediente, setNovoIngrediente] = useState("");
   const [erroIngredientes, setErroIngredientes] = useState("");
+  const campoIngrediente = useRef(null);
 
   function adicionarIngrediente() {
     const ingrediente = novoIngrediente.trim();
@@ -34,6 +35,7 @@ export function FormularioReceita({ receita, onSalvar, onCancelar, bloqueado }) 
     setIngredientes(lista => [...lista, ingrediente]);
     setNovoIngrediente("");
     setErroIngredientes("");
+    campoIngrediente.current.focus();
   }
 
   function removerIngrediente(indice) {
@@ -50,7 +52,7 @@ export function FormularioReceita({ receita, onSalvar, onCancelar, bloqueado }) 
     evento.preventDefault();
     if (bloqueado) return;
     if (novoIngrediente.trim()) {
-      setErroIngredientes("Clique em Adicionar para incluir o ingrediente digitado antes de salvar.");
+      setErroIngredientes("Clique no + para adicionar o ingrediente antes de salvar.");
       return;
     }
     if (ingredientes.length < 2) {
@@ -85,7 +87,7 @@ export function FormularioReceita({ receita, onSalvar, onCancelar, bloqueado }) 
           <div className="campo">
             <label htmlFor="ingredientes">Ingredientes (mínimo de dois)</label>
             <div className="linha-ingrediente">
-              <input id="ingredientes" type="text" placeholder="Ex.: 2 ovos"
+              <input id="ingredientes" ref={campoIngrediente} type="text" placeholder="Ex.: 2 ovos"
                 value={novoIngrediente} disabled={bloqueado}
                 onChange={evento => { setNovoIngrediente(evento.target.value); setErroIngredientes(""); }}
                 onKeyDown={evento => {
@@ -94,8 +96,9 @@ export function FormularioReceita({ receita, onSalvar, onCancelar, bloqueado }) 
                     adicionarIngrediente();
                   }
                 }} />
-              <button type="button" onClick={adicionarIngrediente}
-                disabled={bloqueado || !novoIngrediente.trim()}>Adicionar</button>
+              <button type="button" className="botao-adicionar-ingrediente" onClick={adicionarIngrediente}
+                aria-label="Adicionar ingrediente" title="Adicionar ingrediente"
+                disabled={bloqueado || !novoIngrediente.trim()}>+</button>
             </div>
             <ul className="ingredientes-adicionados">
               {ingredientes.map((item, indice) => (
@@ -107,7 +110,7 @@ export function FormularioReceita({ receita, onSalvar, onCancelar, bloqueado }) 
                 </li>
               ))}
             </ul>
-            <small aria-live="polite">{ingredientes.length} ingrediente(s) adicionado(s)</small>
+            <small aria-live="polite">{ingredientes.length} {ingredientes.length === 1 ? "ingrediente adicionado" : "ingredientes adicionados"}</small>
             {erroIngredientes && <p className="mensagem erro" role="alert">{erroIngredientes}</p>}
           </div>
           <div className="campo">

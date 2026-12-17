@@ -46,8 +46,12 @@
         </div>
         <div class="campo">
           <label for="ingredientes">Ingredientes</label>
-          <textarea id="ingredientes" name="ingredientes" rows="7" placeholder="Digite um ingrediente por linha"></textarea>
-          <small id="contador-ingredientes">0 ingredientes informados</small>
+          <div class="linha-ingrediente">
+            <input id="ingredientes" type="text" placeholder="Ex.: 2 ovos">
+            <button type="button" id="adicionar-ingrediente" class="botao-adicionar-ingrediente" aria-label="Adicionar ingrediente" title="Adicionar ingrediente" disabled>+</button>
+          </div>
+          <ul id="lista-ingredientes" class="ingredientes-adicionados"></ul>
+          <small id="contador-ingredientes" aria-live="polite">0 ingredientes adicionados</small>
         </div>
         <div class="campo">
           <label for="preparo">Modo de preparo</label>
