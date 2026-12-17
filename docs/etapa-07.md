@@ -105,13 +105,3 @@ A API chama as funções listarReceitas, buscarReceita, criarReceita, atualizarR
 
 Execute `node --test testes/etapa-07.test.js` com o servidor normal desligado (o teste usa a porta 18007 e um banco temporário). O teste cobre importação inicial, CRUD, relacionamento, validação, persistência após reinicialização e falha real de acesso a uma tabela. Ele não altera o banco do usuário.
 
-## Como apresentar ao professor
-
-1. Mostre dados/modelo.sql e explique as duas tabelas e a chave estrangeira.
-2. Abra banco.js e mostre uma consulta SELECT, um INSERT, um UPDATE e um DELETE.
-3. Abra servidor.js e mostre que as rotas chamam as funções do banco.
-4. Cadastre uma receita pelo site ou Postman e anote o ID.
-5. Atualize pelo PUT, reinicie o servidor e consulte o mesmo ID.
-6. Exclua e consulte novamente (404). Envie um POST inválido para mostrar a validação (400).
-
-**Fala sugerida:** "Antes, eu salvava as receitas em um JSON. Agora estou usando SQLite, porque ele é simples e grava os dados em um arquivo. Criei as tabelas de receitas e categorias, relacionadas pelo ID da categoria. Separei o código da API do código do banco. Com isso consigo cadastrar, consultar, atualizar e excluir receitas sem perder os dados quando reinicio o servidor."
